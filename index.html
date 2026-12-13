@@ -207,6 +207,8 @@ blockquote cite { display: block; margin-top: 14px; font-style: normal; }
 .project-text { min-width: 0; }
 .project-text h3 { font-size: 28px; font-weight: 300; font-style: italic; margin: 6px 0 18px; letter-spacing: -0.01em; text-wrap: balance; }
 .project-text .facts { margin-top: 24px; }
+.project.no-media { grid-template-columns: minmax(0, 1fr); }
+.project.no-media .project-text { max-width: 40em; }
 
 /* the white-space poster, set in type */
 .ws {
@@ -389,7 +391,7 @@ footer .foot-nav a:hover { color: var(--ink); }
       <div class="margin"><span class="label">Recent</span><span class="note">2025–2026</span></div>
       <div>
         <div class="head-row"><h2>Recent exhibitions and projects.</h2><a class="more" href="#work">All work →</a></div>
-        <ul class="news">
+        <ul class="news" data-slot="recent">
           <li><a href="#work"><time datetime="2026-09">Sep 2026</time><h3>Hani Fest 2026<span>Participating artist, Hani i 2 Robertëve</span></h3><span class="arrow">→</span></a></li>
           <li><a href="#work"><time datetime="2026-09">Sep 2026</time><h3>WHI TE SPA CE<span>International invitational poster exhibition</span></h3><span class="arrow">→</span></a></li>
           <li><a href="#work"><time datetime="2026-08">Aug 2026</time><h3>Featured artist, Artista de Colores<span>Cover of issue no. 64</span></h3><span class="arrow">→</span></a></li>
@@ -497,7 +499,7 @@ footer .foot-nav a:hover { color: var(--ink); }
   <section>
     <div class="wrap spread">
       <div class="margin"><span class="label">Education</span></div>
-      <dl class="cv">
+      <dl class="cv" data-slot="education">
         <dt>2025–now</dt><dd>PhD candidate, History of Art and Archaeology<span>Faculty of Philosophy, Ss. Cyril and Methodius University (UKIM), Skopje. Mentor: Prof. Dr. Antonio Jakimoski</span></dd>
         <dt>2006–08</dt><dd>Master in Graphic Design<span>Faculty of Arts, University of Prishtina “Hasan Prishtina”</span></dd>
         <dt>1996–2003</dt><dd>Bachelor in Graphic Design / Graphic Arts<span>Faculty of Arts, University of Prishtina. Recognised as equivalent to a US bachelor's degree by World Education Services, New York</span></dd>
@@ -509,7 +511,7 @@ footer .foot-nav a:hover { color: var(--ink); }
     <div class="wrap spread">
       <div class="margin"><span class="label">Honours</span></div>
       <div class="two">
-        <dl class="cv">
+        <dl class="cv" data-slot="honour">
           <dt>2026</dt><dd><a class="ext" href="https://www.facebook.com/share/p/1GErezZchB/" target="_blank" rel="noopener">First place, Nile Creators Foundation</a><span>Featured Artist of the Week for “Plan to Not Fail” · Nile Creators for Culture and Arts, Egypt</span></dd>
           <dt>2025</dt><dd>Chair of the jury<span>Exhibition in Shkodër, 28 November 2025</span></dd>
           <dt>2024</dt><dd>Panellist<span>Scientific symposium “Integrating art, drama and theatre in education”, 5 June 2024</span></dd>
@@ -548,7 +550,7 @@ footer .foot-nav a:hover { color: var(--ink); }
           “Expressing my feelings through art is something I would never give up. Taking what is close to my own experience and putting it on canvas is a process I love.”
           <cite class="label">Luljeta Rama Muçaj</cite>
         </blockquote>
-        <div class="art-grid">
+        <div class="art-grid" data-slot="painting">
           <figure>
             <button class="photo-btn" type="button" data-lb="iced"><img class="photo art" src="img/iced-spirits.jpg" alt="Iced Spirits, a textured painting with two faces emerging from blue and yellow relief, by Luljeta Rama Muçaj" width="800" height="800" loading="lazy"></button>
             <figcaption><em>Iced Spirits</em><br><span class="label">100 × 80 cm · mixed media · 2025</span></figcaption>
@@ -649,7 +651,7 @@ footer .foot-nav a:hover { color: var(--ink); }
       <div>
         <h2>Posters about dialogue, identity and the space between.</h2>
         <p style="color: var(--graphite); max-width: 38em; margin-bottom: 40px">Her recent graphic design work, shown in <em>The Noise of Meaning</em>, her design and multimedia exhibition at the Çifte Hamam in Skopje (2026).</p>
-        <div class="art-grid">
+        <div class="art-grid" data-slot="poster">
           <figure>
             <button class="photo-btn" type="button" data-lb="poster-01"><img class="photo art" src="img/poster-01.jpg" alt="Poster “Chaos Interrupts Dialogue” by Luljeta Rama Muçaj" width="990" height="1400" loading="lazy"></button>
             <figcaption><em>Chaos Interrupts Dialogue</em><br><span class="label">Poster</span></figcaption>
@@ -728,7 +730,7 @@ footer .foot-nav a:hover { color: var(--ink); }
       <div class="margin"><span class="label">Masks &amp; reliefs</span><span class="note">faces</span></div>
       <div>
         <h2>Faces, masks and surfaces.</h2>
-        <div class="art-grid">
+        <div class="art-grid" data-slot="mask">
           <figure>
             <button class="photo-btn" type="button" data-lb="mask-01"><img class="photo art" src="img/mask-01.jpg" alt="Framed mask artwork by Luljeta Rama Muçaj on a coloured mount" width="1057" height="1400" loading="lazy"></button>
             <figcaption><span class="label">Mask series · mixed media</span></figcaption>
@@ -777,7 +779,7 @@ footer .foot-nav a:hover { color: var(--ink); }
   <section>
     <div class="wrap spread">
       <div class="margin"><span class="label">Projects</span><span class="note">2025–2026</span></div>
-      <div>
+      <div data-slot="project">
         <article class="project">
           <div class="project-media">
             <button class="photo-btn" type="button" data-lb="magazine"><img class="photo" src="img/magazine.jpg" alt="Cover of Artista de Colores magazine, August 2026, featuring Luljeta Muçaj beside one of her textured paintings" width="976" height="1232" loading="lazy"></button>
@@ -900,7 +902,7 @@ footer .foot-nav a:hover { color: var(--ink); }
           </figure>
         </div>
         <h2 style="margin-top: 72px">In the press</h2>
-        <dl class="cv">
+        <dl class="cv" data-slot="press">
           <dt>2026</dt><dd><a class="ext" href="https://portalb.mk/luljeta-rama-mucaj-ekspozon-zhurma-e-kuptimit-ne-galerine-nacionale-ne-shkup/" target="_blank" rel="noopener">Luljeta Rama Muçaj ekspozon “Zhurma e kuptimit”</a><span>Portalb.mk</span></dd>
           <dt>2026</dt><dd><a class="ext" href="https://www.facebook.com/kultpluscom/posts/metofora-e-zhurm%C3%ABs-s%C3%AB-kuptimit-n%C3%AB-punimet-e-luljeta-mu%C3%A7aj-rama-i-referohet-l%C3%ABviz/1420127456809212/" target="_blank" rel="noopener">Metafora e zhurmës së kuptimit në punimet e Luljeta Muçaj</a><span>KultPlus, on Facebook</span></dd>
           <dt>2026</dt><dd><a class="ext" href="https://observerkult.com/arlind-farizi-zhurma-e-kuptimit/" target="_blank" rel="noopener">Arlind Farizi: Zhurma e kuptimit</a><span>ObserverKult</span></dd>
@@ -920,7 +922,7 @@ footer .foot-nav a:hover { color: var(--ink); }
   <section>
     <div class="wrap spread">
       <div class="margin"><span class="label">Solo exhibitions</span><span class="note">selected</span></div>
-      <dl class="cv">
+      <dl class="cv" data-slot="solo">
         <dt>2026</dt><dd><a class="ext" href="https://raumfuerkunst.de/2026/06/07/origin-trace/" target="_blank" rel="noopener">Origin Trace (Gjurmë Origjine)</a><span>Graphic design and multimedia. Raum für Kunst, Paderborn, Germany, 8 June 2026. Curator: Assoc. Prof. Rrezeart Galica</span></dd>
         <dt>2026</dt><dd><a class="ext" href="https://portalb.mk/luljeta-rama-mucaj-ekspozon-zhurma-e-kuptimit-ne-galerine-nacionale-ne-shkup/" target="_blank" rel="noopener">Zhurma e kuptimit (The Noise of Meaning)</a><span>Graphic design and multimedia. National Gallery of North Macedonia, Çifte Hamam, Skopje, opened 20 April 2026. Curator: Narona Luma Veseli · <a class="vid" href="https://www.facebook.com/kultpluscom/posts/metofora-e-zhurm%C3%ABs-s%C3%AB-kuptimit-n%C3%AB-punimet-e-luljeta-mu%C3%A7aj-rama-i-referohet-l%C3%ABviz/1420127456809212/" target="_blank" rel="noopener">KultPlus ↗</a> · <a class="vid" href="https://observerkult.com/arlind-farizi-zhurma-e-kuptimit/" target="_blank" rel="noopener">ObserverKult ↗</a></span></dd>
         <dt>2026</dt><dd><a class="ext" href="https://cityportal.gr/between-voice-and-silence-atomiki-ekthesi-tis-luljeta-rama-mucaj-ston-chrostira-thessalonikis/" target="_blank" rel="noopener">Between Voice and Silence</a><span>Chrostiras, Thessaloniki, 8 May 2026. Curator: Fatmir Juka</span></dd>
@@ -941,7 +943,7 @@ footer .foot-nav a:hover { color: var(--ink); }
   <section>
     <div class="wrap spread">
       <div class="margin"><span class="label">Group exhibitions</span><span class="note">&amp; projects</span></div>
-      <dl class="cv">
+      <dl class="cv" data-slot="group">
         <dt>2026</dt><dd><a class="ext" href="https://www.facebook.com/OstenBiennialSkopje/posts/osten-biennial-of-contemporary-visual-arts-skopje-2026meet-the-participantslulje/1462655879224834/" target="_blank" rel="noopener">OSTEN Biennial of Contemporary Visual Arts – Skopje 2026</a><span>Participating artist. Selector and curator: Kornelija Koneska</span></dd>
         <dt>2026</dt><dd><a class="ext" href="https://www.facebook.com/share/p/1F8RHyGjCb/" target="_blank" rel="noopener">Immersive Art Tunnel, ExpoMetro</a><span>Florence, Italy, with 1,945 artists from 77 countries</span></dd>
         <dt>2026</dt><dd><a class="ext" href="https://sieradz.naszemiasto.pl/noc-muzeow-miedzynarodowa-wystawa-plakatow-w-sieradzkim-bwa-to-strzal-w-10/ar/c5p2-29005247" target="_blank" rel="noopener">1st International Poster Exhibition “Dialog”</a><span>BWA Sieradz, Poland, opened 16 May 2026, 87 posters from 20 countries</span></dd>
@@ -983,7 +985,7 @@ footer .foot-nav a:hover { color: var(--ink); }
     <div class="wrap spread">
       <div class="margin"><span class="label">Now</span></div>
       <div>
-        <ul class="subjects">
+        <ul class="subjects" data-slot="teaching-now">
           <li class="subject"><h3>Visual Communication<span class="label" style="display:block; margin-top: 4px">University of Prishtina · since Oct 2023</span></h3><p>External lecturer for students in years II–IV of the Department of Dramaturgy, Faculty of Arts.</p></li>
           <li class="subject"><h3>Basics of Design<span class="label" style="display:block; margin-top: 4px">University of Prishtina · since Oct 2023</span></h3><p>Design fundamentals for students of the Department of Dramaturgy.</p></li>
           <li class="subject"><h3>Visual arts, grades 6–9<span class="label" style="display:block; margin-top: 4px">“Ismail Qemali” school · since Jan 2009</span></h3><p>Theory, practice and assessment, lesson planning and working with parents.</p></li>
@@ -1025,7 +1027,7 @@ footer .foot-nav a:hover { color: var(--ink); }
   <section>
     <div class="wrap spread">
       <div class="margin"><span class="label">Teaching CV</span></div>
-      <dl class="cv">
+      <dl class="cv" data-slot="teaching">
         <dt>2023–now</dt><dd>Lecturer, Department of Dramaturgy<span>Faculty of Arts, University of Prishtina “Hasan Prishtina”. Visual Communication and Basics of Design</span></dd>
         <dt>2009–now</dt><dd>Art teacher<span>“Ismail Qemali” primary and lower secondary school, Prishtina. Grades 6–9</span></dd>
         <dt>2006–19</dt><dd>Art teacher<span>ILG International Learning Group, Prishtina. Preschool to grade 7</span></dd>
@@ -1714,6 +1716,108 @@ ${d.email}`;
     hintText.textContent = lang === 'sq' ? `Ngjiteni në një email për ${mailEl.textContent}.` : `Paste it into an email to ${mailEl.textContent}.`;
     status.append(btn, hintText);
   });
+
+  /* ---------- entries added on the /admin page (saved in data/entries.json) ---------- */
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MUAJ = ['Janar', 'Shkurt', 'Mars', 'Prill', 'Maj', 'Qershor', 'Korrik', 'Gusht', 'Shtator', 'Tetor', 'Nëntor', 'Dhjetor'];
+  const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const safeUrl = (u) => (/^https?:\/\/\S+$/i.test(u || '') ? u : '');
+  // English text is shown and the Albanian goes into SQ; if only one language was written, it's used for both.
+  const both = (o) => {
+    const en = ((o && o.en) || '').trim(), sq = ((o && o.sq) || '').trim();
+    if (en && sq) SQ[en.replace(/\s+/g, ' ')] = sq;
+    return en || sq;
+  };
+  const pair = (en, sq) => { if (en && sq) SQ[en] = sq; return en; };
+  const yearOf = (s) => { const m = String(s || '').match(/\d{4}/); return m ? +m[0] : 0; };
+  const titleEl = (tag, cls, text, link) => {
+    const wrap = mk(tag, cls);
+    if (safeUrl(link)) { const a = mk('a', 'ext', text); a.href = link; a.target = '_blank'; a.rel = 'noopener'; wrap.append(a); }
+    else wrap.textContent = text;
+    return wrap;
+  };
+  function photoBtn(e, title, kicker, art) {
+    const id = 'admin-' + e.id;
+    IMAGES.push({ id, src: e.image, kicker, title: title || kicker, color: art });
+    const btn = mk('button', 'photo-btn'); btn.type = 'button'; btn.dataset.lb = id;
+    const img = mk('img', 'photo' + (art ? ' art' : ''));
+    img.src = e.image; img.alt = title || kicker || ''; img.loading = 'lazy';
+    if (e.imageW && e.imageH) { img.width = e.imageW; img.height = e.imageH; }
+    btn.append(img);
+    btn.addEventListener('click', () => openLb(IMAGES.findIndex(im => im.id === id)));
+    return btn;
+  }
+  // Put a new row into a dated list (newest first), keeping the existing order.
+  function insertCv(dl, e) {
+    const dt = mk('dt', '', pair(e.year, e.year.replace(/now/gi, 'sot')));
+    const dd = mk('dd');
+    const title = both(e.title), details = both(e.details);
+    if (safeUrl(e.link)) { const a = mk('a', 'ext', title); a.href = e.link; a.target = '_blank'; a.rel = 'noopener'; dd.append(a); }
+    else dd.append(title);
+    if (details) dd.append(mk('span', '', details));
+    const y = yearOf(e.year);
+    const before = [...dl.querySelectorAll(':scope > dt')].find(d => { const dy = yearOf(d.textContent); return !dy || dy <= y; });
+    dl.insertBefore(dt, before || null); dl.insertBefore(dd, before || null);
+  }
+  function addEntry(e) {
+    const slot = (name) => document.querySelector(`[data-slot="${name}"]`);
+    const title = both(e.title), details = both(e.details), text = both(e.text);
+    if (['solo', 'group', 'press', 'honour', 'education', 'teaching'].includes(e.type)) {
+      const dl = slot(e.type); if (dl) insertCv(dl, e);
+    }
+    if (['painting', 'poster', 'mask'].includes(e.type) && e.image) {
+      const grid = slot(e.type); if (!grid) return;
+      const fig = mk('figure'); const cap = mk('figcaption');
+      fig.append(photoBtn(e, title, details, true));
+      if (title) cap.append(mk('em', '', title), mk('br'));
+      if (details) cap.append(mk('span', 'label', details));
+      fig.append(cap); grid.prepend(fig);
+    }
+    if (e.type === 'project') {
+      const box = slot('project'); if (!box) return;
+      const art = mk('article', 'project' + (e.image ? '' : ' no-media'));
+      if (e.image) { const media = mk('div', 'project-media'); media.append(photoBtn(e, title, details, false)); art.append(media); }
+      const body = mk('div', 'project-text');
+      const m = +e.month;
+      const when = (m ? pair(MONTH[m - 1] + ' ' + e.year, MUAJ[m - 1] + ' ' + e.year) : e.year) || '';
+      const kicker = mk('span', 'label');
+      kicker.append(when); if (when && details) kicker.append(' · '); if (details) kicker.append(details);
+      body.append(kicker, titleEl('h3', '', title, e.link));
+      if (text) text.split(/\n\s*\n/).forEach(p => body.append(mk('p', '', p.trim())));
+      art.append(body); box.prepend(art);
+    }
+    if (e.type === 'teaching' && e.now) {
+      const ul = slot('teaching-now');
+      if (ul) {
+        const li = mk('li', 'subject'); const h3 = mk('h3', '', title);
+        const since = yearOf(e.year) ? pair(`${details ? details + ' · ' : ''}since ${yearOf(e.year)}`, `${details ? (SQ[details] || details) + ' · ' : ''}që nga ${yearOf(e.year)}`) : details;
+        if (since) { const lab = mk('span', 'label', since); lab.style.cssText = 'display:block; margin-top: 4px'; h3.append(lab); }
+        li.append(h3, mk('p', '', text)); ul.prepend(li);
+      }
+    }
+    if (e.home && ['solo', 'group', 'project', 'press', 'honour'].includes(e.type)) {
+      const ul = slot('recent'); if (!ul) return;
+      const m = +e.month, y = yearOf(e.year);
+      const li = mk('li'), a = mk('a'); a.href = '#work';
+      const time = mk('time', '', m ? pair(MON[m - 1] + ' ' + y, MUAJ[m - 1] + ' ' + y) : String(e.year));
+      time.dateTime = y + (m ? '-' + String(m).padStart(2, '0') : '');
+      const h3 = mk('h3', '', title);
+      if (details) h3.append(mk('span', '', details));
+      a.append(time, h3, mk('span', 'arrow', '→')); li.append(a);
+      const key = time.dateTime.padEnd(7, '-00');
+      const before = [...ul.children].find(x => { const d = x.querySelector('time'); return d && d.dateTime.padEnd(7, '-00') <= key; });
+      ul.insertBefore(li, before || null);
+    }
+  }
+  fetch('data/entries.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : { entries: [] }))
+    .then(data => {
+      const list = (data.entries || []).slice().sort((a, b) => String(a.created).localeCompare(String(b.created)));
+      for (const e of list) { try { addEntry(e); } catch (err) {} }
+      if (list.length && lang === 'sq') applyLang('sq');
+    })
+    .catch(() => {});
 
   let startLang = 'en';
   try { startLang = localStorage.getItem('lang') || ''; } catch (e) {}

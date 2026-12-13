@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<title>Edit the website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400&family=Reenie+Beanie&display=swap">
+<style>
+:root {
+  --paper: #0b0b0b; --ink: #f2f2f2; --graphite: #9a9a9a; --rule: #2a2a2a; --wash: #151515;
+  --ok: #9fd3a8; --bad: #f0a0a0;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --hand: "Reenie Beanie", "Bradley Hand", "Segoe Print", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: 17px; font-weight: 300; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  min-height: 100dvh;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--graphite); }
+.note { font-family: var(--hand); font-size: 24px; line-height: 1; color: var(--graphite); display: inline-block; transform: rotate(-3deg); }
+h1 { font-size: 30px; line-height: 1.2; font-weight: 300; font-style: italic; letter-spacing: -0.015em; margin: 0 0 10px; text-wrap: balance; }
+h2 { font-size: 22px; font-weight: 300; font-style: italic; margin: 0 0 6px; letter-spacing: -0.01em; }
+.lead { color: var(--graphite); margin: 0; max-width: 34em; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+.sig { font-style: italic; font-size: 19px; font-weight: 400; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-right { display: flex; align-items: center; gap: 6px; }
+.chip {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--graphite);
+  background: none; border: 1px solid transparent; padding: 8px 10px; min-height: 40px;
+}
+.chip:hover { color: var(--ink); }
+.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+
+/* tabs */
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--rule); margin: 28px 0 0; }
+.tab {
+  flex: 1; background: none; border: 0; border-bottom: 2px solid transparent; padding: 14px 8px; margin-bottom: -1px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite);
+}
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+main { padding: 32px 0 calc(80px + env(safe-area-inset-bottom)); }
+.step-head { display: flex; align-items: baseline; gap: 12px; margin: 36px 0 16px; }
+.step-head .num { font-family: var(--mono); font-size: 12px; color: var(--graphite); }
+
+/* category picker */
+.group { margin-bottom: 26px; }
+.group > .label { display: block; margin-bottom: 10px; }
+.cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cat {
+  text-align: left; background: var(--wash); border: 1px solid var(--rule); padding: 16px 16px 14px;
+  display: flex; flex-direction: column; gap: 4px; min-height: 92px;
+  transition: border-color .15s, transform .15s;
+}
+.cat:hover { border-color: var(--graphite); }
+.cat:active { transform: scale(.98); }
+.cat .t { font-size: 19px; font-weight: 400; line-height: 1.25; }
+.cat .d { font-size: 14px; color: var(--graphite); line-height: 1.35; }
+
+/* form */
+.where {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border: 1px solid var(--ink); padding: 14px 16px; margin-bottom: 28px;
+}
+.where b { font-weight: 400; font-size: 19px; display: block; }
+.where .label { display: block; margin-top: 2px; }
+.btn {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  background: none; color: var(--ink); border: 1px solid var(--ink); padding: 12px 18px; min-height: 46px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+  transition: background .15s, color .15s, opacity .15s;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.solid:hover { opacity: .85; }
+.btn.small { padding: 8px 12px; min-height: 38px; font-size: 11px; }
+.btn.quiet { border-color: var(--rule); color: var(--graphite); }
+.btn.quiet:hover { background: none; color: var(--ink); border-color: var(--ink); }
+.btn.danger:hover { background: var(--bad); border-color: var(--bad); color: var(--paper); }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+
+.fields { display: flex; flex-direction: column; gap: 26px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > label, .field > .flabel { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.field .opt { color: var(--graphite); text-transform: none; letter-spacing: 0; font-size: 12px; margin-left: 4px; }
+.hint { font-size: 14px; color: var(--graphite); margin: 0; line-height: 1.4; }
+input[type=text], input[type=url], input[type=password], select, textarea {
+  font: inherit; font-size: 18px; color: var(--ink); background: transparent; width: 100%;
+  border: 0; border-bottom: 1px solid var(--graphite); border-radius: 0; padding: 8px 0; min-height: 44px;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); }
+input::placeholder, textarea::placeholder { color: #5f5f5f; }
+textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
+select { appearance: none; -webkit-appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239a9a9a'/%3E%3C/svg%3E") no-repeat right 4px center; padding-right: 24px; }
+select option { background: var(--paper); color: var(--ink); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.bi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.bi .lang-tag { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--graphite); display: block; margin-bottom: -2px; }
+.field.invalid input, .field.invalid textarea { border-bottom-color: var(--bad); }
+.err { color: var(--bad); font-size: 14px; margin: 0; }
+
+/* toggle */
+.toggle { display: flex; align-items: flex-start; gap: 14px; cursor: pointer; padding: 4px 0; }
+.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle .sw { flex: none; width: 46px; height: 28px; border: 1px solid var(--graphite); border-radius: 14px; position: relative; transition: background .2s, border-color .2s; margin-top: 1px; }
+.toggle .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--graphite); transition: transform .2s, background .2s; }
+.toggle input:checked + .sw { background: var(--ink); border-color: var(--ink); }
+.toggle input:checked + .sw::after { transform: translateX(18px); background: var(--paper); }
+.toggle input:focus-visible + .sw { outline: 1px solid var(--ink); outline-offset: 3px; }
+.toggle .tx b { font-weight: 400; display: block; }
+.toggle .tx span { font-size: 14px; color: var(--graphite); line-height: 1.35; display: block; }
+
+/* photo */
+.drop {
+  border: 1px dashed var(--graphite); padding: 22px 16px; text-align: center; display: flex; flex-direction: column;
+  align-items: center; gap: 8px; cursor: pointer; position: relative; background: var(--wash);
+}
+.drop:hover, .drop.over { border-color: var(--ink); }
+.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.drop .big { font-size: 18px; }
+.photo-preview { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.photo-preview img { max-height: 260px; width: auto; border: 1px solid var(--rule); }
+
+/* preview */
+.preview { border-top: 1px solid var(--rule); padding-top: 18px; }
+.preview .label { display: block; margin-bottom: 12px; }
+.pv-cv { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 16px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 14px 0; }
+.pv-cv .y { font-family: var(--mono); font-size: 12px; color: var(--graphite); padding-top: 4px; }
+.pv-cv .s { display: block; font-size: 14px; color: var(--graphite); }
+.pv-art { max-width: 240px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.pv-art .ph { aspect-ratio: 4/5; background: var(--wash); border: 1px solid var(--rule); display: grid; place-items: center; color: var(--graphite); font-family: var(--mono); font-size: 11px; }
+.pv-art img { width: 100%; }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.status { font-size: 15px; color: var(--graphite); }
+.status.bad { color: var(--bad); }
+
+/* saved */
+.done { text-align: left; padding: 40px 0 10px; }
+.done .tick { width: 54px; height: 54px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; margin-bottom: 20px; font-size: 24px; }
+.done .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+
+/* list */
+.list-group { margin-bottom: 34px; }
+.list-group > .label { display: block; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+.item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.item .thumb { width: 56px; height: 56px; object-fit: cover; background: var(--wash); border: 1px solid var(--rule); }
+.item .thumb.y { display: grid; place-items: center; font-family: var(--mono); font-size: 11px; color: var(--graphite); text-align: center; line-height: 1.2; padding: 2px; }
+.item .tt { font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
+.item .ss { font-size: 14px; color: var(--graphite); line-height: 1.35; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.item .ia { display: flex; gap: 6px; }
+.empty { color: var(--graphite); padding: 30px 0; }
+.empty .note { display: block; margin-bottom: 8px; }
+
+/* login */
+.login { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
+.login form { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 22px; }
+
+/* dialog */
+dialog { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 24px; max-width: min(420px, calc(100vw - 32px)); }
+dialog::backdrop { background: rgba(0,0,0,.7); }
+dialog p { margin: 0 0 20px; }
+dialog .btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 12px 18px; font-size: 15px; z-index: 30; max-width: calc(100vw - 32px); }
+
+.spin { width: 14px; height: 14px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: sp .7s linear infinite; display: inline-block; }
+@keyframes sp { to { transform: rotate(360deg); } }
+
+@media (max-width: 600px) {
+  h1 { font-size: 26px; }
+  .cats { grid-template-columns: 1fr; }
+  .cat { min-height: 0; }
+  .bi, .row { grid-template-columns: 1fr; gap: 18px; }
+  .actions .btn { flex: 1; }
+  .item { grid-template-columns: 48px minmax(0, 1fr); }
+  .item .thumb { width: 48px; height: 48px; }
+  .item .ia { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="login" id="login-view">
+  <form id="login-form">
+    <div>
+      <span class="note" data-t="Hello Luljeta">Hello Luljeta</span>
+      <h1 style="margin-top: 14px" data-t="Edit your website">Edit your website</h1>
+      <p class="lead" data-t="Type your password to add exhibitions, paintings, schools and more.">Type your password to add exhibitions, paintings, schools and more.</p>
+    </div>
+    <div class="field">
+      <label for="pw" data-t="Password">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+    </div>
+    <label class="toggle">
+      <input type="checkbox" id="remember" checked>
+      <span class="sw"></span>
+      <span class="tx"><b data-t="Remember me on this device">Remember me on this device</b></span>
+    </label>
+    <button class="btn solid" type="submit" id="login-btn" data-t="Enter">Enter</button>
+    <p class="err" id="login-err" role="alert"></p>
+    <div style="display:flex; gap:6px">
+      <button type="button" class="chip" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="chip" data-lang="sq" aria-pressed="false">SQ</button>
+    </div>
+  </form>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <div class="top">
+    <div class="wrap">
+      <a class="sig" href="/" target="_blank" rel="noopener">Luljeta Rama Muçaj ↗</a>
+      <div class="top-right">
+        <button type="button" class="chip" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="chip" data-lang="sq" aria-pressed="false">SQ</button>
+        <button type="button" class="chip" id="logout" data-t="Log out">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-add" aria-selected="true" data-t="Add something">Add something</button>
+      <button class="tab" role="tab" id="tab-list" aria-selected="false"><span data-t="Your additions">Your additions</span> <span id="count"></span></button>
+    </div>
+
+    <main>
+      <!-- step 1: where -->
+      <section id="pick">
+        <h1 data-t="What would you like to add?">What would you like to add?</h1>
+        <p class="lead" data-t="Choose where it belongs. It goes straight into the right part of the website.">Choose where it belongs. It goes straight into the right part of the website.</p>
+        <div id="cats" style="margin-top: 30px"></div>
+      </section>
+
+      <!-- step 2: details -->
+      <section id="edit" hidden>
+        <div class="where">
+          <div><b id="where-title"></b><span class="label" id="where-path"></span></div>
+          <button type="button" class="btn small quiet" id="change" data-t="Change">Change</button>
+        </div>
+        <form id="entry-form" novalidate>
+          <div class="fields" id="fields"></div>
+          <div class="preview" id="preview-wrap" style="margin-top: 34px">
+            <span class="label" data-t="How it will look">How it will look</span>
+            <div id="preview"></div>
+          </div>
+          <div class="actions">
+            <button class="btn solid" type="submit" id="save" data-t="Save to website">Save to website</button>
+            <button class="btn quiet" type="button" id="cancel" data-t="Cancel">Cancel</button>
+            <span class="status" id="status" role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- step 3: saved -->
+      <section id="saved" hidden>
+        <div class="done">
+          <div class="tick">✓</div>
+          <h1 data-t="Saved.">Saved.</h1>
+          <p class="lead" data-t="It will appear on the website in about a minute. Refresh the page if you don't see it yet.">It will appear on the website in about a minute. Refresh the page if you don't see it yet.</p>
+          <div class="btns">
+            <button class="btn solid" type="button" id="another" data-t="Add something else">Add something else</button>
+            <a class="btn" id="view-site" href="/" target="_blank" rel="noopener" data-t="View on the website ↗">View on the website ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- list -->
+      <section id="list" hidden>
+        <h1 data-t="Your additions">Your additions</h1>
+        <p class="lead" data-t="Everything you added here. Tap Edit to fix something, or Delete to take it off the website.">Everything you added here. Tap Edit to fix something, or Delete to take it off the website.</p>
+        <div id="list-body" style="margin-top: 30px"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="confirm">
+  <p id="confirm-text"></p>
+  <div class="btns">
+    <button class="btn quiet" value="no" id="confirm-no" data-t="Keep it">Keep it</button>
+    <button class="btn danger" value="yes" id="confirm-yes" data-t="Delete">Delete</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(() => {
+  const API = '/api/content';
+
+  /* ---------- interface language ---------- */
+  const SQ = {
+    'Hello Luljeta': 'Përshëndetje Luljeta',
+    'Edit your website': 'Përditësoni faqen tuaj',
+    'Type your password to add exhibitions, paintings, schools and more.': 'Shkruani fjalëkalimin për të shtuar ekspozita, piktura, shkolla e më shumë.',
+    'Password': 'Fjalëkalimi',
+    'Remember me on this device': 'Më mbaj mend në këtë pajisje',
+    'Enter': 'Hyr',
+    'Log out': 'Dil',
+    'Add something': 'Shto diçka',
+    'Your additions': 'Shtesat tuaja',
+    'What would you like to add?': 'Çfarë dëshironi të shtoni?',
+    'Choose where it belongs. It goes straight into the right part of the website.': 'Zgjidhni ku bën pjesë. Shkon drejt e në pjesën e duhur të faqes.',
+    'Change': 'Ndrysho',
+    'How it will look': 'Si do të duket',
+    'Save to website': 'Ruaje në faqe',
+    'Save changes': 'Ruaj ndryshimet',
+    'Cancel': 'Anulo',
+    'Saved.': 'U ruajt.',
+    "It will appear on the website in about a minute. Refresh the page if you don't see it yet.": 'Do të shfaqet në faqe për rreth një minutë. Rifreskoni faqen nëse nuk e shihni ende.',
+    'Add something else': 'Shto diçka tjetër',
+    'View on the website ↗': 'Shiko në faqe ↗',
+    'Everything you added here. Tap Edit to fix something, or Delete to take it off the website.': 'Gjithçka që keni shtuar këtu. Prekni Ndrysho për të rregulluar diçka, ose Fshij për ta hequr nga faqja.',
+    'Keep it': 'Mbaje',
+    'Delete': 'Fshij',
+    'Edit': 'Ndrysho',
+    'Wrong password.': 'Fjalëkalim i gabuar.',
+    'Could not connect. Check the internet and try again.': 'Nuk u lidh. Kontrolloni internetin dhe provoni përsëri.',
+    'Saving…': 'Duke ruajtur…',
+    'Please fill in the fields marked in red.': 'Ju lutem plotësoni fushat me të kuqe.',
+    'Nothing added yet.': 'Ende asgjë e shtuar.',
+    'Things you add will show up here.': 'Gjërat që shtoni do të shfaqen këtu.',
+    'Delete “{x}” from the website?': 'Ta fshij “{x}” nga faqja?',
+    'Deleted. The website updates in about a minute.': 'U fshi. Faqja përditësohet për rreth një minutë.',
+    'Loading…': 'Duke u ngarkuar…',
+    // pages and sections
+    'Work': 'Vepra', 'Teaching': 'Mësimdhënia', 'About': 'Rreth saj', 'Home': 'Kreu',
+    'Exhibitions & events': 'Ekspozita dhe ngjarje', 'Artworks': 'Vepra arti', 'Teaching & career': 'Mësimdhënia dhe karriera', 'About you': 'Rreth saj',
+    'Solo exhibition': 'Ekspozitë personale', 'Group exhibition or festival': 'Ekspozitë kolektive ose festival',
+    'Project or feature': 'Projekt ose prezantim', 'Press or interview': 'Media ose intervistë',
+    'Painting': 'Pikturë', 'Poster': 'Poster', 'Mask or relief': 'Maskë ose reliev',
+    'New school or teaching job': 'Shkollë e re ose punë mësimdhënieje', 'Award or honour': 'Çmim ose nderim', 'Education': 'Arsimim',
+    'Your own exhibition': 'Ekspozita juaj personale', 'Shows, biennials, fairs with other artists': 'Ekspozita, bienale, panaire me artistë të tjerë',
+    'A bigger story, with a photo and a few lines': 'Një histori më e gjatë, me foto dhe disa rreshta',
+    'An article, TV or radio piece about you': 'Artikull, emision televiziv ose radio për ju',
+    'A new painting, with its photo': 'Një pikturë e re, me foton e saj', 'A poster design, with its photo': 'Një dizajn posteri, me foton e tij',
+    'A mask or relief work, with its photo': 'Një maskë ose reliev, me foton e tij',
+    'A school, university or course you teach at': 'Një shkollë, universitet ose kurs ku jepni mësim',
+    'A prize, title, jury or other recognition': 'Një çmim, titull, juri ose mirënjohje tjetër', 'A degree or study programme': 'Një diplomë ose program studimi',
+    'Solo exhibitions': 'Ekspozita personale', 'Group exhibitions': 'Ekspozita kolektive', 'Projects': 'Projekte', 'In the press': 'Në media',
+    'Paintings': 'Piktura', 'Posters': 'Postera', 'Masks & reliefs': 'Maska dhe reliev', 'Teaching CV': 'CV e mësimdhënies', 'Honours': 'Nderime',
+    'Appears in': 'Shfaqet te',
+    // fields
+    'Year': 'Viti', 'Month': 'Muaji', 'optional': 'opsionale', 'English': 'Anglisht', 'Albanian': 'Shqip',
+    'Link': 'Lidhja', 'Photo': 'Foto', 'Description': 'Përshkrimi',
+    'Write it in English, Albanian or both. If you fill only one, it is used in both languages.': 'Shkruajeni në anglisht, shqip ose në të dyja. Nëse plotësoni vetëm njërën, përdoret për të dyja gjuhët.',
+    'A web address for more information, e.g. an article or Instagram post.': 'Një adresë interneti për më shumë informacion, p.sh. një artikull ose postim në Instagram.',
+    'Tap to choose a photo': 'Prekni për të zgjedhur një foto', 'or drag it here': 'ose tërhiqeni këtu', 'Replace photo': 'Zëvendëso foton', 'Remove photo': 'Hiqe foton',
+    'Preparing photo…': 'Duke përgatitur foton…', 'That file is not a photo.': 'Ky skedar nuk është foto.',
+    'Also show on the Home page': 'Shfaqe edhe në faqen kryesore', 'In the “Recent exhibitions and projects” list.': 'Në listën “Ekspozitat dhe projektet më të fundit”.',
+    'I still teach here': 'Ende jap mësim këtu', 'Also shows it at the top of the Teaching page, under “Now”.': 'E shfaq edhe në krye të faqes Mësimdhënia, te “Tani”.',
+    'Needed': 'E nevojshme',
+    // field labels by category
+    'Title of the exhibition': 'Titulli i ekspozitës', 'Name of the exhibition or festival': 'Emri i ekspozitës ose festivalit',
+    'Title': 'Titulli', 'Headline': 'Titulli i artikullit', 'Role': 'Roli', 'Degree': 'Diploma', 'Name of the award': 'Çmimi ose nderimi',
+    'Place, date and curator': 'Vendi, data dhe kuratori', 'Place, date, your role': 'Vendi, data, roli juaj',
+    'Short label': 'Etiketë e shkurtër', 'Publication or channel': 'Botimi ose kanali', 'Size · technique · year': 'Përmasat · teknika · viti',
+    'School and details': 'Shkolla dhe detajet', 'What you teach': 'Çfarë jepni mësim', 'Who gave it, where, when': 'Kush e dha, ku, kur', 'School or university': 'Shkolla ose universiteti',
+    'Use “2026–now” if it is still going on.': 'Përdorni “2026–now” nëse vazhdon ende.',
+    'Shown above the title, e.g. “Festival” or “Feature”.': 'Shfaqet mbi titull, p.sh. “Festival” ose “Prezantim”.',
+    'Untitled': 'Pa titull',
+  };
+  let lang = 'en';
+  try { lang = localStorage.getItem('lang') || (/^sq\b/i.test(navigator.language || '') ? 'sq' : 'en'); } catch (e) {}
+  const t = (s) => (lang === 'sq' && SQ[s]) || s;
+  function applyLang(next) {
+    lang = next;
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    renderCats();
+    if (current) { const vals = readForm(); renderForm(current, vals); }
+    renderList();
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
+  /* ---------- categories: where each thing goes on the site ---------- */
+  const CATS = [
+    { group: 'Exhibitions & events', items: [
+      { type: 'solo', name: 'Solo exhibition', desc: 'Your own exhibition', page: 'Work', section: 'Solo exhibitions', view: 'work', kind: 'cv', home: true },
+      { type: 'group', name: 'Group exhibition or festival', desc: 'Shows, biennials, fairs with other artists', page: 'Work', section: 'Group exhibitions', view: 'work', kind: 'cv', home: false },
+      { type: 'project', name: 'Project or feature', desc: 'A bigger story, with a photo and a few lines', page: 'Work', section: 'Projects', view: 'work', kind: 'project', home: true },
+      { type: 'press', name: 'Press or interview', desc: 'An article, TV or radio piece about you', page: 'Work', section: 'In the press', view: 'work', kind: 'cv', home: false },
+    ]},
+    { group: 'Artworks', items: [
+      { type: 'painting', name: 'Painting', desc: 'A new painting, with its photo', page: 'Work', section: 'Paintings', view: 'work', kind: 'art' },
+      { type: 'poster', name: 'Poster', desc: 'A poster design, with its photo', page: 'Work', section: 'Posters', view: 'work', kind: 'art' },
+      { type: 'mask', name: 'Mask or relief', desc: 'A mask or relief work, with its photo', page: 'Work', section: 'Masks & reliefs', view: 'work', kind: 'art' },
+    ]},
+    { group: 'Teaching & career', items: [
+      { type: 'teaching', name: 'New school or teaching job', desc: 'A school, university or course you teach at', page: 'Teaching', section: 'Teaching CV', view: 'teaching', kind: 'cv' },
+    ]},
+    { group: 'About you', items: [
+      { type: 'honour', name: 'Award or honour', desc: 'A prize, title, jury or other recognition', page: 'About', section: 'Honours', view: 'about', kind: 'cv', home: false },
+      { type: 'education', name: 'Education', desc: 'A degree or study programme', page: 'About', section: 'Education', view: 'about', kind: 'cv' },
+    ]},
+  ];
+  const CAT = Object.fromEntries(CATS.flatMap(g => g.items).map(c => [c.type, c]));
+
+  // Which fields each category asks for. `need` = required.
+  const FORMS = {
+    solo:      { year: 1, month: 1, title: ['Title of the exhibition', 1, 'Soil of Lule'], details: ['Place, date and curator', 0, 'Emerson Hall, Harvard University, Boston, 25 October 2025. Curator: …', 1], link: 1, home: 1 },
+    group:     { year: 1, month: 1, title: ['Name of the exhibition or festival', 1, 'Art Quake 17'], details: ['Place, date, your role', 0, 'Niğde Art Gallery, Turkey, 11–19 April 2026', 1], link: 1, home: 1 },
+    project:   { photo: 0, year: 1, month: 1, kicker: 1, title: ['Title', 1, 'Hani Fest 2026'], text: ['Description', 0, 'A few sentences about it.'], link: 1, home: 1 },
+    press:     { year: 1, month: 1, title: ['Headline', 1, ''], details: ['Publication or channel', 0, 'Portalb.mk'], link: 1, home: 1 },
+    painting:  { photo: 1, title: ['Title', 1, 'Iced Spirits'], details: ['Size · technique · year', 0, '100 × 80 cm · mixed media · 2026'] },
+    poster:    { photo: 1, title: ['Title', 1, 'The Act of Dialogue'], details: ['Size · technique · year', 0, 'Poster · 70 × 100 cm · 2026'] },
+    mask:      { photo: 1, title: ['Title', 0, ''], details: ['Size · technique · year', 0, 'Mask series · mixed media'] },
+    teaching:  { year: 2, title: ['Role', 1, 'Art teacher'], details: ['School and details', 1, '“Ismail Qemali” school, Prishtina. Grades 6–9', 1], text: ['What you teach', 0, 'Visual arts, theory and practice.'], now: 1 },
+    honour:    { year: 1, month: 1, title: ['Name of the award', 1, 'First place, …'], details: ['Who gave it, where, when', 0, '', 1], link: 1, home: 1 },
+    education: { year: 2, title: ['Degree', 1, 'Master in …'], details: ['School or university', 0, 'Faculty of Arts, University of Prishtina'] },
+  };
+
+  /* ---------- helpers ---------- */
+  const $ = (id) => document.getElementById(id);
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'text') el.textContent = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+    return el;
+  };
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const MUAJT = ['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
+  const pick = (o) => (o && (lang === 'sq' ? (o.sq || o.en) : (o.en || o.sq))) || '';
+  let toastTimer;
+  function toast(msg) { const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, 3500); }
+
+  /* ---------- login ---------- */
+  let password = '';
+  try { password = localStorage.getItem('adminpw') || sessionStorage.getItem('adminpw') || ''; } catch (e) {}
+
+  async function api(body) {
+    const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Password': password }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { logout(); throw new Error(t('Wrong password.')); }
+    if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+    return data;
+  }
+
+  $('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('login-btn'); const err = $('login-err');
+    password = $('pw').value; err.textContent = '';
+    if (!password) return;
+    btn.disabled = true;
+    try {
+      await api({ action: 'login' });
+      try {
+        if ($('remember').checked) localStorage.setItem('adminpw', password);
+        else sessionStorage.setItem('adminpw', password);
+      } catch (e) {}
+      enter();
+    } catch (x) {
+      err.textContent = x.message === t('Wrong password.') ? x.message : (x.message.startsWith('Error') || x instanceof TypeError ? t('Could not connect. Check the internet and try again.') : x.message);
+    } finally { btn.disabled = false; }
+  });
+  function logout() {
+    password = '';
+    try { localStorage.removeItem('adminpw'); sessionStorage.removeItem('adminpw'); } catch (e) {}
+    $('app').hidden = true; $('login-view').hidden = false; $('pw').value = '';
+  }
+  $('logout').addEventListener('click', logout);
+
+  function enter() {
+    $('login-view').hidden = true; $('app').hidden = false;
+    loadEntries();
+    showTab('add');
+  }
+
+  /* ---------- tabs and steps ---------- */
+  function showTab(which) {
+    $('tab-add').setAttribute('aria-selected', which === 'add');
+    $('tab-list').setAttribute('aria-selected', which === 'list');
+    $('list').hidden = which !== 'list';
+    if (which === 'add') showStep('pick'); else { $('pick').hidden = $('edit').hidden = $('saved').hidden = true; renderList(); }
+    window.scrollTo(0, 0);
+  }
+  function showStep(step) {
+    for (const s of ['pick', 'edit', 'saved']) $(s).hidden = s !== step;
+    $('list').hidden = true;
+    if (step === 'pick') { current = null; editing = null; }
+    window.scrollTo(0, 0);
+  }
+  $('tab-add').addEventListener('click', () => showTab('add'));
+  $('tab-list').addEventListener('click', () => showTab('list'));
+  $('change').addEventListener('click', () => showStep('pick'));
+  $('cancel').addEventListener('click', () => editing ? showTab('list') : showStep('pick'));
+  $('another').addEventListener('click', () => showStep('pick'));
+
+  /* ---------- step 1: categories ---------- */
+  function renderCats() {
+    const box = $('cats'); box.replaceChildren();
+    for (const g of CATS) {
+      box.append(h('div', { class: 'group' },
+        h('span', { class: 'label', text: t(g.group) }),
+        h('div', { class: 'cats' }, g.items.map(c =>
+          h('button', { type: 'button', class: 'cat', onclick: () => openForm(c.type) },
+            h('span', { class: 't', text: t(c.name) }),
+            h('span', { class: 'd', text: t(c.desc) }),
+            h('span', { class: 'label', style: 'margin-top: 6px', text: `${t(c.page)} → ${t(c.section)}` }))))));
+    }
+  }
+
+  /* ---------- step 2: the form ---------- */
+  let current = null;   // category type being edited
+  let editing = null;   // existing entry, when editing
+  let photo = null;     // { data, width, height, url } new photo
+  let removePhoto = false;
+
+  function openForm(type, entry) {
+    current = type; editing = entry || null; photo = null; removePhoto = false;
+    const vals = entry ? {
+      year: entry.year, month: entry.month, link: entry.link, home: entry.home, now: entry.now,
+      title_en: entry.title.en, title_sq: entry.title.sq, details_en: entry.details.en, details_sq: entry.details.sq,
+      text_en: entry.text.en, text_sq: entry.text.sq,
+    } : { home: !!CAT[type].home, now: type === 'teaching' };
+    renderForm(type, vals);
+    $('status').textContent = ''; $('status').className = 'status';
+    showStep('edit');
+  }
+
+  function bilingual(key, label, need, placeholder, multiline) {
+    const mk = (l) => {
+      const attrs = { id: `f-${key}-${l}`, name: `${key}_${l}`, placeholder: l === 'en' ? placeholder : '', lang: l, autocomplete: 'off', oninput: preview };
+      return h('div', {}, h('span', { class: 'lang-tag', text: t(l === 'en' ? 'English' : 'Albanian') }),
+        multiline ? h('textarea', attrs) : h('input', { type: 'text', ...attrs }));
+    };
+    return h('div', { class: 'field', 'data-key': key, 'data-need': need ? '1' : null },
+      h('span', { class: 'flabel' }, t(label), need ? null : h('span', { class: 'opt', text: `(${t('optional')})` })),
+      h('div', { class: 'bi' }, mk('en'), mk('sq')));
+  }
+
+  function renderForm(type, vals = {}) {
+    const c = CAT[type], f = FORMS[type];
+    $('where-title').textContent = t(c.name);
+    $('where-path').textContent = `${t('Appears in')}: ${t(c.page)} → ${t(c.section)}`;
+    $('save').textContent = t(editing ? 'Save changes' : 'Save to website');
+    const box = $('fields'); box.replaceChildren();
+
+    if ('photo' in f) {
+      const field = h('div', { class: 'field', 'data-key': 'photo', 'data-need': f.photo ? '1' : null },
+        h('span', { class: 'flabel' }, t('Photo'), f.photo ? null : h('span', { class: 'opt', text: `(${t('optional')})` })),
+        h('div', { id: 'photo-box' }));
+      box.append(field);
+    }
+    if (f.year) {
+      const months = h('select', { id: 'f-month', name: 'month', onchange: preview },
+        h('option', { value: '', text: '—' }), MONTHS.map((m, i) => h('option', { value: String(i + 1).padStart(2, '0'), text: lang === 'sq' ? MUAJT[i] : m })));
+      box.append(h('div', { class: f.month ? 'row' : '' },
+        h('div', { class: 'field', 'data-key': 'year', 'data-need': '1' },
+          h('label', { for: 'f-year', text: t('Year') }),
+          h('input', { type: 'text', id: 'f-year', name: 'year', inputmode: f.year === 2 ? 'text' : 'numeric', placeholder: f.year === 2 ? '2026–now' : String(new Date().getFullYear()), autocomplete: 'off', oninput: preview }),
+          f.year === 2 ? h('p', { class: 'hint', text: t('Use “2026–now” if it is still going on.') }) : null),
+        f.month ? h('div', { class: 'field' }, h('label', { for: 'f-month' }, t('Month'), h('span', { class: 'opt', text: `(${t('optional')})` })), months) : null));
+    }
+    if (f.kicker) box.append(bilingual('details', 'Short label', 0, 'Festival'));
+    if (f.title) box.append(bilingual('title', f.title[0], f.title[1], f.title[2]));
+    if (f.details) box.append(bilingual('details', f.details[0], f.details[1], f.details[2], f.details[3]));
+    if (f.text) box.append(bilingual('text', f.text[0], f.text[1], f.text[2], true));
+    box.append(h('p', { class: 'hint', style: 'margin-top: -12px', text: t('Write it in English, Albanian or both. If you fill only one, it is used in both languages.') }));
+    if (f.link) box.append(h('div', { class: 'field', 'data-key': 'link' },
+      h('label', { for: 'f-link' }, t('Link'), h('span', { class: 'opt', text: `(${t('optional')})` })),
+      h('input', { type: 'url', id: 'f-link', name: 'link', inputmode: 'url', placeholder: 'https://', autocomplete: 'off' }),
+      h('p', { class: 'hint', text: t('A web address for more information, e.g. an article or Instagram post.') })));
+    if (f.home) box.append(toggleEl('home', 'Also show on the Home page', 'In the “Recent exhibitions and projects” list.'));
+    if (f.now) box.append(toggleEl('now', 'I still teach here', 'Also shows it at the top of the Teaching page, under “Now”.'));
+
+    // fill values
+    const form = $('entry-form');
+    for (const [k, v] of Object.entries(vals)) {
+      const el = form.elements[k]; if (!el) continue;
+      if (el.type === 'checkbox') el.checked = !!v; else el.value = v || '';
+    }
+    renderPhoto();
+    preview();
+  }
+  function toggleEl(name, title, sub) {
+    return h('label', { class: 'toggle' },
+      h('input', { type: 'checkbox', name, id: `f-${name}` }), h('span', { class: 'sw' }),
+      h('span', { class: 'tx' }, h('b', { text: t(title) }), h('span', { text: t(sub) })));
+  }
+
+  function renderPhoto() {
+    const box = $('photo-box'); if (!box) return;
+    box.replaceChildren();
+    const url = photo ? photo.url : (!removePhoto && editing && editing.image ? '/' + editing.image : '');
+    const input = h('input', { type: 'file', accept: 'image/*', 'aria-label': t('Photo'), onchange: (e) => e.target.files[0] && takePhoto(e.target.files[0]) });
+    if (url) {
+      const replace = h('label', { class: 'btn small', style: 'position: relative; overflow: hidden' }, t('Replace photo'), input);
+      input.style.cssText = 'position:absolute; inset:0; opacity:0; cursor:pointer';
+      box.append(h('div', { class: 'photo-preview' }, h('img', { src: url, alt: '' }),
+        h('div', { style: 'display:flex; gap:8px; flex-wrap:wrap' }, replace,
+          h('button', { type: 'button', class: 'btn small quiet', onclick: () => { photo = null; removePhoto = true; renderPhoto(); preview(); }, text: t('Remove photo') }))));
+    } else {
+      const drop = h('div', { class: 'drop' }, h('span', { class: 'big', text: t('Tap to choose a photo') }), h('span', { class: 'hint', text: t('or drag it here') }), input);
+      drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+      drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+      drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); const file = e.dataTransfer.files[0]; if (file) takePhoto(file); });
+      box.append(drop);
+    }
+  }
+
+  // Shrink the photo in the browser so uploads are quick even from a phone.
+  async function takePhoto(file) {
+    if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic|heif|gif)$/i.test(file.name)) { toast(t('That file is not a photo.')); return; }
+    $('status').textContent = t('Preparing photo…'); $('status').className = 'status';
+    try {
+      const url = URL.createObjectURL(file);
+      const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+      const max = 1800, scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.round(img.naturalWidth * scale), hh = Math.round(img.naturalHeight * scale);
+      const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = hh;
+      const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, hh); ctx.drawImage(img, 0, 0, w, hh);
+      URL.revokeObjectURL(url);
+      const data = canvas.toDataURL('image/jpeg', 0.86);
+      photo = { data, width: w, height: hh, url: data };
+      removePhoto = false;
+      $('status').textContent = '';
+      renderPhoto(); preview();
+      const field = document.querySelector('[data-key="photo"]'); field && field.classList.remove('invalid');
+    } catch (e) {
+      $('status').textContent = t('That file is not a photo.'); $('status').className = 'status bad';
+    }
+  }
+
+  function readForm() {
+    const form = $('entry-form');
+    const v = (n) => (form.elements[n] ? (form.elements[n].type === 'checkbox' ? form.elements[n].checked : form.elements[n].value) : '');
+    return {
+      year: v('year'), month: v('month'), link: v('link'), home: v('home'), now: v('now'),
+      title_en: v('title_en'), title_sq: v('title_sq'), details_en: v('details_en'), details_sq: v('details_sq'), text_en: v('text_en'), text_sq: v('text_sq'),
+    };
+  }
+  function toEntry(f) {
+    return {
+      id: editing ? editing.id : undefined, type: current,
+      year: f.year.trim(), month: f.month, link: f.link.trim(), home: !!f.home, now: !!f.now,
+      title: { en: f.title_en.trim(), sq: f.title_sq.trim() },
+      details: { en: f.details_en.trim(), sq: f.details_sq.trim() },
+      text: { en: f.text_en.trim(), sq: f.text_sq.trim() },
+    };
+  }
+
+  function preview() {
+    if (!current) return;
+    const e = toEntry(readForm()), c = CAT[current], box = $('preview');
+    box.replaceChildren();
+    const title = pick(e.title), details = pick(e.details);
+    if (c.kind === 'cv') {
+      box.append(h('div', { class: 'pv-cv' }, h('span', { class: 'y', text: e.year || '—' }),
+        h('div', {}, h('span', { text: title || '…' }), details ? h('span', { class: 's', text: details }) : null)));
+    } else {
+      const src = photo ? photo.url : (!removePhoto && editing && editing.image ? '/' + editing.image : '');
+      box.append(h('div', { class: 'pv-art', style: c.kind === 'project' ? 'max-width: 420px' : '' },
+        src ? h('img', { src, alt: '', style: c.kind === 'project' ? 'filter: grayscale(1); max-width: 240px' : '' }) : (c.kind === 'art' ? h('div', { class: 'ph', text: t('Photo') }) : null),
+        c.kind === 'project'
+          ? h('div', {}, h('span', { class: 'label', text: [e.month ? (lang === 'sq' ? MUAJT : MONTHS)[+e.month - 1] + ' ' : '', e.year, details ? ' · ' + details : ''].join('') }),
+              h('div', { style: 'font-size: 22px; font-style: italic; margin: 4px 0 8px', text: title || '…' }), h('div', { style: 'color: var(--graphite); font-size: 15px', text: pick(e.text) }))
+          : h('div', {}, title ? h('em', { text: title }) : null, title ? h('br') : null, h('span', { class: 'label', text: details }))));
+    }
+  }
+
+  $('entry-form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const f = readForm(), entry = toEntry(f), spec = FORMS[current];
+    // check required fields
+    let ok = true;
+    document.querySelectorAll('#fields .field').forEach(el => el.classList.remove('invalid'));
+    const mark = (key) => { const el = document.querySelector(`#fields .field[data-key="${key}"]`); if (el) el.classList.add('invalid'); ok = false; };
+    if (spec.year && !entry.year) mark('year');
+    if (spec.title && spec.title[1] && !entry.title.en && !entry.title.sq) mark('title');
+    if (spec.details && spec.details[1] && !entry.details.en && !entry.details.sq) mark('details');
+    if (spec.photo && !photo && !(editing && editing.image && !removePhoto)) mark('photo');
+    if (entry.link && !/^https?:\/\//i.test(entry.link)) entry.link = 'https://' + entry.link;
+    if (!ok) {
+      $('status').textContent = t('Please fill in the fields marked in red.'); $('status').className = 'status bad';
+      const first = document.querySelector('#fields .field.invalid'); first && first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const btn = $('save'); btn.disabled = true;
+    $('status').replaceChildren(h('span', { class: 'spin' }), ' ', t('Saving…')); $('status').className = 'status';
+    try {
+      const res = await api({ action: 'save', entry, image: photo ? { data: photo.data, width: photo.width, height: photo.height } : null, removeImage: removePhoto });
+      entries = res.entries; updateCount();
+      $('view-site').href = '/#' + CAT[current].view;
+      showStep('saved');
+    } catch (x) {
+      $('status').textContent = x instanceof TypeError ? t('Could not connect. Check the internet and try again.') : x.message;
+      $('status').className = 'status bad';
+    } finally { btn.disabled = false; }
+  });
+
+  /* ---------- list of additions ---------- */
+  let entries = null;
+  async function loadEntries() {
+    try {
+      const res = await fetch(API, { cache: 'no-store' });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.status);
+      entries = data.entries || [];
+    } catch (e) { entries = entries || []; }
+    updateCount(); renderList();
+  }
+  function updateCount() { $('count').textContent = entries && entries.length ? `(${entries.length})` : ''; }
+
+  function renderList() {
+    const box = $('list-body'); if (!box) return;
+    box.replaceChildren();
+    if (!entries) { box.append(h('p', { class: 'empty', text: t('Loading…') })); return; }
+    if (!entries.length) {
+      box.append(h('div', { class: 'empty' }, h('span', { class: 'note', text: t('Nothing added yet.') }), t('Things you add will show up here.')));
+      return;
+    }
+    for (const g of CATS) for (const c of g.items) {
+      const mine = entries.filter(e => e.type === c.type).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+      if (!mine.length) continue;
+      box.append(h('div', { class: 'list-group' },
+        h('span', { class: 'label', text: `${t(c.page)} → ${t(c.section)}` }),
+        mine.map(e => h('div', { class: 'item' },
+          e.image ? h('img', { class: 'thumb', src: '/' + e.image, alt: '', loading: 'lazy' }) : h('span', { class: 'thumb y', text: e.year || '—' }),
+          h('div', {}, h('div', { class: 'tt', text: pick(e.title) || t('Untitled') }), pick(e.details) ? h('div', { class: 'ss', text: pick(e.details) }) : null),
+          h('div', { class: 'ia' },
+            h('button', { type: 'button', class: 'btn small', onclick: () => { openForm(e.type, e); $('tab-add').setAttribute('aria-selected', 'true'); $('tab-list').setAttribute('aria-selected', 'false'); }, text: t('Edit') }),
+            h('button', { type: 'button', class: 'btn small quiet danger', onclick: () => remove(e), text: t('Delete') }))))));
+    }
+  }
+
+  async function remove(e) {
+    const dlg = $('confirm');
+    $('confirm-text').textContent = t('Delete “{x}” from the website?').replace('{x}', pick(e.title) || pick(e.details) || t('Untitled'));
+    const yes = await new Promise(ok => {
+      const done = (v) => { dlg.close(); ok(v); };
+      $('confirm-yes').onclick = () => done(true);
+      $('confirm-no').onclick = () => done(false);
+      dlg.oncancel = () => ok(false);
+      dlg.showModal();
+    });
+    if (!yes) return;
+    try {
+      const res = await api({ action: 'delete', id: e.id });
+      entries = res.entries; updateCount(); renderList();
+      toast(t('Deleted. The website updates in about a minute.'));
+    } catch (x) { toast(x instanceof TypeError ? t('Could not connect. Check the internet and try again.') : x.message); }
+  }
+
+  /* ---------- start ---------- */
+  applyLang(lang);
+  if (password) {
+    // check the saved password still works
+    api({ action: 'login' }).then(enter).catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
