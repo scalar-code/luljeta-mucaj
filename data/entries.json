@@ -1,3 +1,30 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "id": "45e552381713",
+      "type": "education",
+      "year": "2026",
+      "month": "",
+      "title": {
+        "en": "Setup test, removing now",
+        "sq": ""
+      },
+      "details": {
+        "en": "",
+        "sq": ""
+      },
+      "text": {
+        "en": "",
+        "sq": ""
+      },
+      "link": "",
+      "home": false,
+      "now": false,
+      "image": "",
+      "imageW": 0,
+      "imageH": 0,
+      "created": "2026-12-13T20:23:09.194Z",
+      "updated": "2026-12-13T20:23:09.194Z"
+    }
+  ]
 }
