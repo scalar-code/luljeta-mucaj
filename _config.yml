@@ -1,0 +1,2 @@
+# GitHub Pages backup copy: leave out the admin page, which only works on Vercel.
+exclude: [admin.html, admin.js, api, vercel.json, README.md]
